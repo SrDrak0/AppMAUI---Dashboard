@@ -1,0 +1,61 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\bin\\Debug\\net8.0\\wwwroot\\_framework\\blazor.webassembly.js",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\obj\\Debug\\net8.0\\compressed\\qul5hvgtl7.gz",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js.gz"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\obj\\Debug\\net8.0\\scopedcss\\bundle\\SystemPulseDashboard.styles.css",
+      "PackagePath": "staticwebassets\\SystemPulseDashboard.styles.css"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\wwwroot\\icon-192.png",
+      "PackagePath": "staticwebassets\\icon-192.png"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\PC\\Desktop\\SystemPulseDashboard\\wwwroot\\sample-data\\weather.json",
+      "PackagePath": "staticwebassets\\sample-data\\weather.json"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.SystemPulseDashboard.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.SystemPulseDashboard.props",
+      "PackagePath": "build\\SystemPulseDashboard.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.SystemPulseDashboard.props",
+      "PackagePath": "buildMultiTargeting\\SystemPulseDashboard.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.SystemPulseDashboard.props",
+      "PackagePath": "buildTransitive\\SystemPulseDashboard.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

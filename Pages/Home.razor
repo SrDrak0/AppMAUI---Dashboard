@@ -1,0 +1,144 @@
+﻿@page "/"
+@inject IConfiguration Configuration
+@using Supabase
+@using Postgrest.Models
+@using Postgrest.Attributes
+@using System.Linq
+
+<PageTitle>System Pulse Dashboard</PageTitle>
+
+<h1>🚀 System Pulse Dashboard</h1>
+<p>Mostrando los datos más recientes de: <strong>@machineName</strong></p>
+
+@if (isLoading)
+{
+    <RadzenProgressBar Value="100" ShowValue="false" Mode="ProgressBarMode.Indeterminate" Style="margin-bottom: 20px" />
+}
+else if (latestMetrics.Any())
+{
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <RadzenCard>
+                <div class="d-flex flex-row">
+                    <div>
+                        <RadzenIcon Icon="memory" class="h1" />
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="mb-1">@latestMetric.CpuUsage.ToString("F2")%</h3>
+                        <div class="text-muted">Uso de CPU (Actual)</div>
+                    </div>
+                </div>
+            </RadzenCard>
+        </div>
+        <div class="col-md-4">
+            <RadzenCard>
+                <div class="d-flex flex-row">
+                    <div>
+                        <RadzenIcon Icon="storage" class="h1" />
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="mb-1">@latestMetric.RamUsage.ToString("F2")%</h3>
+                        <div class="text-muted">Uso de RAM (Actual)</div>
+                    </div>
+                </div>
+            </RadzenCard>
+        </div>
+        <div class="col-md-4">
+            <RadzenCard>
+                <div class="d-flex flex-row">
+                    <div>
+                        <RadzenIcon Icon="assessment" class="h1" />
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="mb-1">@averageCpu.ToString("F2")%</h3>
+                        <div class="text-muted">CPU Promedio (Últ. 20)</div>
+                    </div>
+                </div>
+            </RadzenCard>
+        </div>
+    </div>
+
+    <RadzenCard>
+        <RadzenChart>
+            <RadzenLineSeries Smooth="true" Data="@latestMetrics" CategoryProperty="CreatedAt" Title="CPU %" ValueProperty="CpuUsage">
+                <RadzenMarkers MarkerType="MarkerType.Circle" />
+            </RadzenLineSeries>
+            <RadzenLineSeries Smooth="true" Data="@latestMetrics" CategoryProperty="CreatedAt" Title="RAM %" ValueProperty="RamUsage">
+                <RadzenMarkers MarkerType="MarkerType.Circle" />
+            </RadzenLineSeries>
+            <RadzenCategoryAxis Padding="20" FormatString="{0:HH:mm:ss}" />
+            <RadzenValueAxis>
+                <RadzenGridLines Visible="true" />
+                <RadzenAxisTitle Text="Uso (%)" />
+            </RadzenValueAxis>
+            <RadzenLegend Position="LegendPosition.Top" />
+        </RadzenChart>
+    </RadzenCard>
+}
+else
+{
+    <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter">
+        <RadzenIcon Icon="warning" />
+        No se encontraron datos. Asegúrate de que el agente de monitoreo esté funcionando.
+    </RadzenAlert>
+}
+
+
+@code {
+    private List<Metric> latestMetrics = new();
+    private Client _supabase;
+    private bool isLoading = true;
+
+    // Propiedades para los KPIs
+    private Metric latestMetric = new();
+    private double averageCpu = 0;
+    private string machineName = "N/A";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var supabaseUrl = Configuration["SupabaseUrl"];
+        var supabaseKey = Configuration["SupabaseKey"];     
+        _supabase = new Client(supabaseUrl, supabaseKey);
+
+        // Pedimos más datos para que el gráfico se vea bien
+        var response = await _supabase.From<Metric>()
+            .Order(x => x.CreatedAt, Postgrest.Constants.Ordering.Descending)
+            .Limit(20)
+            .Get();
+        
+        latestMetrics = response.Models;
+
+        if (latestMetrics.Any())
+        {
+            // Invertimos la lista para que el gráfico muestre del más antiguo al más nuevo
+            latestMetrics.Reverse();
+
+            // Calculamos los KPIs
+            latestMetric = latestMetrics.Last();
+            averageCpu = latestMetrics.Average(m => m.CpuUsage);
+            machineName = latestMetric.MachineId;
+        }
+
+        isLoading = false;
+    }
+
+    // Modelo de datos (el mismo de antes)
+    [Table("metrics")]
+    public class Metric : BaseModel
+    {
+        [Column("created_at")]
+        public DateTime CreatedAt { get; set; }
+
+        [Column("machine_id")]
+        public string MachineId { get; set; } = string.Empty;
+
+        [Column("cpu_usage")]
+        public float CpuUsage { get; set; } = 0;
+
+        [Column("ram_usage")]
+        public float RamUsage { get; set; } = 0;
+
+        [Column("disk_usage")]
+        public float DiskUsage { get; set; } = 0;
+    }
+}
